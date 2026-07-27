@@ -39,7 +39,18 @@ pipeline {
                 echo 'Deploying Portfolio Website'
                 sh '''
                     . venv/bin/activate
+
+                    # Stop existing Flask application
+                    pkill -f "python3 app.py" || true
+
+                    # Start Flask application
                     nohup python3 app.py > app.log 2>&1 &
+
+                    # Wait for application to start
+                    sleep 5
+
+                    # Check deployment
+                    curl -f http://localhost:5000
                 '''
             }
         }
@@ -52,6 +63,7 @@ pipeline {
 
         failure {
             echo 'Pipeline Failed'
+            sh 'cat app.log || true'
         }
     }
 }
