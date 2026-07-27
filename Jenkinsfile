@@ -40,23 +40,17 @@ pipeline {
                 sh '''
                     . venv/bin/activate
 
-                    # Kill old Flask process only if running
-                    OLD_PID=$(ps -ef | grep "python3 app.py" | grep -v grep | awk '{print $2}')
-                    if [ ! -z "$OLD_PID" ]; then
-                        kill $OLD_PID
-                    fi
+                    echo "Starting Flask Application"
 
-                    # Start Flask application
                     nohup python3 app.py > app.log 2>&1 &
 
-                    # Wait for startup
                     sleep 10
 
-                    echo "Application Log:"
+                    echo "Application Logs:"
                     cat app.log
 
-                    # Health check
-                    curl -f http://127.0.0.1:5000
+                    echo "Checking Application Health"
+                    curl -f http://localhost:5000
                 '''
             }
         }
