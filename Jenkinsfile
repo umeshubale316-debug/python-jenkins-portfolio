@@ -14,22 +14,33 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Installing Dependencies'
-                sh 'pip3 install -r requirements.txt'
+                sh '''
+                    python3 -m venv venv
+                    . venv/bin/activate
+                    python3 -m pip install --upgrade pip
+                    python3 -m pip install -r requirements.txt
+                '''
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Testing Application'
-                sh 'python3 --version'
-                sh 'pip3 --version'
+                sh '''
+                    . venv/bin/activate
+                    python3 --version
+                    python3 -m pip --version
+                '''
             }
         }
 
         stage('Deploy') {
             steps {
                 echo 'Deploying Portfolio Website'
-                sh 'nohup python3 app.py &'
+                sh '''
+                    . venv/bin/activate
+                    nohup python3 app.py > app.log 2>&1 &
+                '''
             }
         }
     }
