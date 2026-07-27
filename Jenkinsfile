@@ -3,41 +3,44 @@ pipeline {
 
     stages {
 
-        stage('Git Checkout') {
+        stage('Checkout') {
             steps {
-                git 'YOUR_GITHUB_REPOSITORY_URL'
-            }
-        }
-
-        stage('Verify Files') {
-            steps {
-                sh 'ls -la'
+                echo 'Checkout Started'
+                sh 'pwd'
+                sh 'ls -lrt'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Static HTML Portfolio Website - No Build Required'
+                echo 'Installing Dependencies'
+                sh 'pip3 install -r requirements.txt'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Application'
+                sh 'python3 --version'
+                sh 'pip3 --version'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh '''
-                sudo cp index.html /var/www/html/index.html
-                '''
+                echo 'Deploying Portfolio Website'
+                sh 'nohup python3 app.py &'
             }
         }
-
     }
 
     post {
         success {
-            echo 'Website Deployed Successfully!'
+            echo 'Portfolio Website Deployed Successfully'
         }
 
         failure {
-            echo 'Deployment Failed!'
+            echo 'Pipeline Failed'
         }
     }
 }
