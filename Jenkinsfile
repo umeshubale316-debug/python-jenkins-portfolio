@@ -27,7 +27,7 @@ pipeline {
             steps {
                 echo 'Testing Application'
                 sh '''
-                    . venv/bin/activate
+                    . venv/bin/activat
                     python3 --version
                     python3 -m pip show flask
                 '''
@@ -38,7 +38,7 @@ pipeline {
             steps {
                 echo 'Deploying Portfolio Website'
                 sh '''
-                    . venv/bin/activate
+                     venv/bin/activate
 
                     echo "Starting Flask Application"
 
