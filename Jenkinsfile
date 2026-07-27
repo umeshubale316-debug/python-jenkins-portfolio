@@ -27,7 +27,7 @@ pipeline {
             steps {
                 echo 'Testing Application'
                 sh '''
-                    . venv/bin/activat
+                    . venv/bin/activate
                     python3 --version
                     python3 -m pip show flask
                 '''
