@@ -29,7 +29,7 @@ pipeline {
                 sh '''
                     . venv/bin/activate
                     python3 --version
-                    python3 -m pip --version
+                    python3 -m pip show flask
                 '''
             }
         }
@@ -40,17 +40,23 @@ pipeline {
                 sh '''
                     . venv/bin/activate
 
-                    # Stop existing Flask application
-                    pkill -f "python3 app.py" || true
+                    # Kill old Flask process only if running
+                    OLD_PID=$(ps -ef | grep "python3 app.py" | grep -v grep | awk '{print $2}')
+                    if [ ! -z "$OLD_PID" ]; then
+                        kill $OLD_PID
+                    fi
 
                     # Start Flask application
                     nohup python3 app.py > app.log 2>&1 &
 
-                    # Wait for application to start
-                    sleep 5
+                    # Wait for startup
+                    sleep 10
 
-                    # Check deployment
-                    curl -f http://localhost:5000
+                    echo "Application Log:"
+                    cat app.log
+
+                    # Health check
+                    curl -f http://127.0.0.1:5000
                 '''
             }
         }
